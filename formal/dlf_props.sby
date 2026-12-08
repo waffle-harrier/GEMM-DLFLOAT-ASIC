@@ -1,0 +1,17 @@
+[options]
+mode bmc
+depth 1
+
+[engines]
+smtbmc boolector
+
+[script]
+read_slang dlfloat_pkg.sv dlf_props.sv --top dlf_props
+prep -top dlf_props
+flatten
+chformal -lower
+opt -full
+
+[files]
+rtl/dlfloat_pkg.sv
+formal/dlf_props.sv

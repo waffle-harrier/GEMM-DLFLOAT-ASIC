@@ -1,0 +1,22 @@
+[tasks]
+bmc
+prove
+
+[options]
+bmc: mode bmc
+bmc: depth 40
+prove: mode prove
+
+[engines]
+smtbmc z3
+
+[script]
+read_slang --define-macro FORMAL=1 controller.sv --top controller
+prep -top controller
+flatten
+async2sync
+chformal -lower
+opt -full
+
+[files]
+rtl/controller.sv

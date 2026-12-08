@@ -1,0 +1,14 @@
+
+{
+  "DESIGN_NAME": "top",
+  "VERILOG_FILES": [
+  "dir::rtl/dlfloat_pkg.sv",
+  "dir::rtl/pe.sv",
+  "dir::rtl/systolic_array.sv",
+  "dir::rtl/controller.sv",
+  "dir::rtl/top.sv"
+],
+  "CLOCK_PERIOD": 25,
+  "CLOCK_PORT": "clk",
+  "USE_SLANG": true
+}

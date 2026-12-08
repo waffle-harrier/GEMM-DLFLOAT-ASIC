@@ -1,0 +1,46 @@
+# Verilator build outputs
+obj_*/
+
+# Waveforms
+waves/
+*.vcd
+*.fst
+*.lxt
+*.lxt2
+*.ghw
+
+# LibreLane generated runs
+runs/
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# Windows metadata
+*:Zone.Identifier
+
+# Python cache and environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Editors
+.vscode/
+.idea/
+.DS_Store
+
+# SymbiYosys generated work directories
+formal/ctrl/
+formal/ctrl_bmc/
+formal/ctrl_prove/
+formal/dlf_props/
+
+# Formal verification logs
+formal/*.log

@@ -49,7 +49,7 @@ The design consists of four primary RTL components:
 
 ### Architecture Overview
 
-<img width="1536" height="1024" alt="DLFloat16 Systolic Array Overview" src="https://github.com/user-attachments/assets/53cac966-c8d3-48fc-a4b3-738fb96e1664" />
+<img width="1536" height="1024" alt="DLFloat16 Systolic Array Overview" src="https://github.com/user-attachments/assets/c3b920b2-4f0c-4202-ac9d-1ebbdbec5482" />
 
 The architecture overview illustrates the top-level integration of the FSM controller, the skewed dataflow into the $N \times N$ PE grid, and the internal DLFloat16 multiply-accumulate datapath within each Processing Element. The PE array performs distributed arithmetic while the controller coordinates initialization, computation, and completion.
 
@@ -170,13 +170,13 @@ The controller's properties cover:
 
 #### Processing Element Datapath (`pe.sv`)
 
-<img width="1617" height="221" alt="Screenshot 2026-12-09 020836" src="https://github.com/user-attachments/assets/c229a1e3-4e53-47a9-a169-ccdc607293dc" />
+<img width="1617" height="221" alt="Screenshot 2026-12-09 020836" src="https://github.com/user-attachments/assets/9e1388d9-8285-45c5-9b4c-c9e9f526d8ee" />
 
 The Processing Element waveform confirms single-cycle operand forwarding (`a_in` to `a_out` and `b_in` to `b_out`), pipelined product generation (`prod_q`), accumulator reset via `clear`, and sequential accumulation on `acc_out`.
 
 #### FSM Controller Sequencing (`controller.sv`)
 
-<img width="1120" height="307" alt="Screenshot 2026-12-09 021032" src="https://github.com/user-attachments/assets/161f0076-9651-4593-a21a-f89ee47b5339" />
+<img width="1120" height="307" alt="Screenshot 2026-12-09 021032" src="https://github.com/user-attachments/assets/ed4ab299-0af0-485d-94b2-f88f81d32114" />
 
 The controller waveform (configured for $N = 4$ and `PIPE_LAT = 1`, yielding `FEED_CYCLES = 10` and `COMPUTE_CYCLES = 11`) verifies legal FSM state transitions across `IDLE` (`00`), `CLEAR_ACC` (`01`), `COMPUTE` (`10`), and `DONE_STATE` (`11`), along with `clear`, `running`, `cycle_count`, and `done` sequencing.
 
@@ -245,7 +245,7 @@ The completed flow generated a physical layout and associated implementation rep
 
 The implementation results are taken from `runs/RUN_2026-12-08_20-10-17/final/metrics.csv`.
 
-<img width="1030" height="758" alt="Screenshot 2026-12-09 015254" src="https://github.com/user-attachments/assets/90a51978-ac12-4e01-a0f6-d93f93f4c6f3" />
+<img width="1030" height="758" alt="Screenshot 2026-12-09 015254" src="https://github.com/user-attachments/assets/e21f55a3-ccdd-4cd2-b30e-1e5ae46e96b6" />
 
 The final routed layout shows the standard-cell core, multi-layer metal routing, and peripheral I/O pin placement (`a_in`, `b_in`, and `c_out`) across the Sky130 die.
 
@@ -289,100 +289,3 @@ Nominal typical corner: `nom_tt_025C_1v80`
 | Setup TNS | 0 ns | -50.948 ns |
 | Hold Worst Slack | +0.338 ns | +0.964 ns |
 | Hold TNS | 0 ns | 0 ns |
-| Setup Violations | 0 | 109 |
-| Hold Violations | 0 | 0 |
-
-The worst aggregate setup slack across the reported corners is approximately -1.378 ns.
-
-The design meets setup timing at the nominal typical corner but requires additional timing optimization at the slow corner.
-
-### Routing and Physical Verification
-
-| Metric | Result |
-| :--- | :--- |
-| Global Route Wirelength | 213,044 |
-| Detailed Route Wirelength | 131,595 |
-| Detailed Route DRC Errors | 0 |
-| Antenna Violations | 0 |
-| Power Grid Violations | 0 |
-| Magic DRC Errors | 0 |
-| KLayout DRC Errors | 0 |
-| LVS Errors | 0 |
-| Unmatched LVS Devices | 0 |
-| Unmatched LVS Nets | 0 |
-| Disconnected Pins | 0 |
-
-The final detailed-routing iteration completed with zero routing DRC errors. Physical verification also reported zero Magic DRC errors, zero KLayout DRC errors, and zero LVS errors.
-
-### Implementation Summary
-
-The implementation demonstrates:
-
-- Successful RTL synthesis.
-- Successful physical placement and routing.
-- Zero final detailed-routing DRC errors.
-- Zero reported Magic and KLayout DRC errors.
-- Zero LVS mismatches.
-- Positive nominal-corner setup and hold slack.
-- Remaining setup-timing violations at the slow process corner.
-
-## Known Limitations and Future Work
-
-Potential directions for further development include:
-
-- **Timing optimization:** Address the negative setup slack at the slow process corner.
-- **Arithmetic optimization:** Explore alternative DLFloat16 arithmetic implementations and datapath structures.
-- **Pipeline exploration:** Evaluate the effect of different `PIPE_LAT` configurations on timing and area.
-- **Array scaling:** Investigate larger $N \times N$ configurations and their physical-design characteristics.
-- **Power optimization:** Explore clock gating and switching-activity reduction.
-- **Verification expansion:** Extend formal verification to additional arithmetic corner cases and larger controller state spaces.
-- **Performance characterization:** Evaluate throughput, latency, and energy per matrix multiplication across configurations.
-
-## Project Structure
-
-```text
-dlf/
-│
-├── assets/
-│   ├── dlfloat16_architecture_overview.webp
-│   ├── pe_waveform.png
-│   ├── controller_waveform.png
-│   └── asic_layout.png
-│
-├── rtl/
-│   ├── dlfloat_pkg.sv
-│   ├── pe.sv
-│   ├── systolic_array.sv
-│   ├── controller.sv
-│   └── top.sv
-│
-├── tb/
-│   ├── Arithmetic testbenches
-│   ├── Processing Element testbenches
-│   └── Accelerator testbenches
-│
-├── formal/
-│   ├── DLFloat properties
-│   ├── Controller properties
-│   └── SymbiYosys configurations
-│
-├── runs/
-│   └── RUN_2026-12-08_20-10-17/
-│       └── final/
-│           ├── metrics.csv
-│           └── Physical implementation outputs
-│
-└── README.md
-```
-
-## Conclusion
-
-This project demonstrates the implementation and verification of a parametrized DLFloat16 systolic-array accelerator using SystemVerilog.
-
-The work combines custom arithmetic RTL, spatially distributed computation, pipelined datapaths, FSM-based control, simulation-based functional testing, and formal property checking.
-
-The design was also taken through a complete open-source ASIC physical implementation flow using LibreLane and the SkyWater 130nm PDK.
-
-With successful functional verification, bounded formal checks, and completed physical verification, the project establishes a foundation for further exploration of reduced-precision arithmetic accelerators and their physical implementation.
-
-**RTL → Functional Verification → Formal Verification → Synthesis → Placement → Routing → DRC/LVS → GDSII**

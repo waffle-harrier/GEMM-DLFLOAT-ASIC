@@ -1,0 +1,6 @@
+read_slang rtl/dlfloat_pkg.sv formal/dlf_props.sv --top dlf_props
+prep -top dlf_props
+flatten
+chformal -lower
+opt -full
+sat -verify -prove-asserts -show-ports -set-def-inputs
