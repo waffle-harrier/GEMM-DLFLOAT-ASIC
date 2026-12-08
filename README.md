@@ -49,8 +49,7 @@ The design consists of four primary RTL components:
 
 ### Architecture Overview
 
-<img width="1536" height="1024" alt="DLFloat16 Systolic Array Overview" src="https://github.com/user-attachments/assets/c3b920b2-4f0c-4202-ac9d-1ebbdbec5482" />
-
+<img width="1536" height="1024" alt="DLFloat16 Systolic Array Overview" src="https://github.com/user-attachments/assets/5a607d9c-077c-4c98-b46b-37c280320add" />
 The architecture overview illustrates the top-level integration of the FSM controller, the skewed dataflow into the $N \times N$ PE grid, and the internal DLFloat16 multiply-accumulate datapath within each Processing Element. The PE array performs distributed arithmetic while the controller coordinates initialization, computation, and completion.
 
 ## DLFloat Arithmetic
@@ -170,13 +169,13 @@ The controller's properties cover:
 
 #### Processing Element Datapath (`pe.sv`)
 
-<img width="1617" height="221" alt="Screenshot 2026-12-09 020836" src="https://github.com/user-attachments/assets/9e1388d9-8285-45c5-9b4c-c9e9f526d8ee" />
+<img width="1617" height="221" alt="Screenshot 2026-12-09 020836" src="https://github.com/user-attachments/assets/eeb5422c-9b36-467a-b475-551cc9ed1158" />
 
 The Processing Element waveform confirms single-cycle operand forwarding (`a_in` to `a_out` and `b_in` to `b_out`), pipelined product generation (`prod_q`), accumulator reset via `clear`, and sequential accumulation on `acc_out`.
 
 #### FSM Controller Sequencing (`controller.sv`)
 
-<img width="1120" height="307" alt="Screenshot 2026-12-09 021032" src="https://github.com/user-attachments/assets/ed4ab299-0af0-485d-94b2-f88f81d32114" />
+<img width="1120" height="307" alt="Screenshot 2026-12-09 021032" src="https://github.com/user-attachments/assets/8e6a83c2-e15f-4e89-88fb-0597ff240de1" />
 
 The controller waveform (configured for $N = 4$ and `PIPE_LAT = 1`, yielding `FEED_CYCLES = 10` and `COMPUTE_CYCLES = 11`) verifies legal FSM state transitions across `IDLE` (`00`), `CLEAR_ACC` (`01`), `COMPUTE` (`10`), and `DONE_STATE` (`11`), along with `clear`, `running`, `cycle_count`, and `done` sequencing.
 
@@ -245,7 +244,7 @@ The completed flow generated a physical layout and associated implementation rep
 
 The implementation results are taken from `runs/RUN_2026-12-08_20-10-17/final/metrics.csv`.
 
-<img width="1030" height="758" alt="Screenshot 2026-12-09 015254" src="https://github.com/user-attachments/assets/e21f55a3-ccdd-4cd2-b30e-1e5ae46e96b6" />
+<img width="1030" height="758" alt="Screenshot 2026-12-09 015254" src="https://github.com/user-attachments/assets/d294be78-db24-4d2b-b7d1-614e35369eb7" />
 
 The final routed layout shows the standard-cell core, multi-layer metal routing, and peripheral I/O pin placement (`a_in`, `b_in`, and `c_out`) across the Sky130 die.
 
